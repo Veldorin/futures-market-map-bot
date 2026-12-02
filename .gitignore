@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.pkl
+*.scid
+*.log
+state/
+logs/
+bot_config.json
