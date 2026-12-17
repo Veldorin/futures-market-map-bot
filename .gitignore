@@ -1,0 +1,13 @@
+__pycache__/
+*.pkl
+*.scid
+*.log
+state/
+logs/
+bot_config.json
+cache/
+data/
+bot/output/
+bot/forward_*.csv
+bot/STOP_TRADING
+.pytest_cache/

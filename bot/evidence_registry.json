@@ -1,0 +1,92 @@
+{
+ "MES": {
+  "EXP-021 (first touch of YH/YL/ONH/ONL/LWH/LWL/PMH/PML, 15 min)": "NEGATIVE. The 15-minute reversal after the first touch is not different from nearby placebo prices: discovery 2022-2024 delta +0.19 ticks [-1.44, +1.77], n = 1,518; confirmation 2025-2026 -0.26 [-2.72, +2.16], n = 897. A touch of these levels alone is NOT evidence for a reaction (NO EDGE).",
+  "EXP-022 (acceptance vs rejection after the first 1-min close through the same levels, label at +5 min, outcome next 15 min)": "INSUFFICIENT. Level-specific difference not established: discovery DiD -2.05 ticks [-5.67, +1.64]; confirmation -4.00 [-12.33, +5.34]. Secondary observation (not a rule): in 2025-2026, after acceptance price tended to come back and after rejection to go through again, at placebo prices as well, so it is generic, not a level effect. Accepted/rejected at these levels = NO VALIDATED EDGE.",
+  "EXP-008 (first touch of previous-day VAH/VAL/POC)": "GENERIC. The short-term first-touch effect appears equally at placebo levels, so it is not VA-specific (NO EDGE).",
+  "EXP-023 (level density within 10 ticks at first touches, 15-min absolute move, vs placebo clusters)": "INSUFFICIENT. Genuine x density -0.97 ticks/level [-2.02, +0.08] (discovery), +0.05 [-2.58, +2.64] (confirmation). Confluence count = context only, no evidence weight.",
+  "EXP-024 (next genuine level in the direction of travel as destination, 60 min first passage)": "NEGATIVE. P(target first) genuine - placebo: +0.5 pp [-3.0, +4.0] (discovery), +1.1 pp [-3.0, +5.1] (confirmation). No magnet effect; next level as TP is a convention, not an edge.",
+  "EXP-025 (all TopstepX confluences together as context, logistic model, fit 2022-24, tested 2025-26)": "INCONCLUSIVE. AUC 0.525 vs baseline 0.503, dAUC +0.022 [-0.005, +0.048]; log-loss not better; placebo dAUC +0.005. The full Topstep context does not reliably predict reversal vs continuation after a touch.",
+  "EXP-026 (ORB5 x VWAP breakout, room to next Topstep level >= 2x risk)": "INCONCLUSIVE, effect ~0: gross diff -0.003 R [-0.12, +0.11]; ROOM trades net of mild costs -0.27 R (disc), -0.17 R (conf). No setup.",
+  "EXP-027 (market intraday momentum: rest-of-day return -> last 30 min, Gao 2018 / Baltussen 2021)": "Failed replication on MES 2022-2026: -0.85 ticks/session [-4.48, +2.89] (disc), -3.72 [-8.95, +1.40] (conf). No setup.",
+  "EXP-028 (noise-area intraday momentum, Zarattini et al. 2024, paper parameters)": "INCONCLUSIVE. Discovery 2022-24 +6.78 ticks/day [+1.35, +12.08] gross, +5.67 net mild; confirmation 2025-26 -1.18 [-10.74, +8.84]; yearly decay 12.6 > 7.2 > 3.4 > 1.8 > -4.7. Not validated: forward test only.",
+  "EXP-029 (adaptive momentum/fade/flat switch from the last 60 sessions)": "NOT PROMISING. 2025-26 -4.31 ticks/day [-13.38, +5.15], worse than fixed momentum; recent-only data (80 days) CI -22..+12. Short-term regime adaptation whipsaws.",
+  "EXP-030 (overnight drift, long 15:59 close -> 09:30 open, and weekday seasonality)": "INCONCLUSIVE. +5.9 ticks/night gross [-2.8, +14.8] (2022-24), +7.4 [-10.4, +24.0] (2025-26); similar to intraday drift; published weekday pattern not reproduced. No setup.",
+  "EXP-031 (recent-regime screen of 22 fixed rules; search 2025-01..2026-03, holdout 2026-04..09)": "NO CANDIDATE PASSED the pre-registered family-wise gate. Closest: follow after a rejection at pre-open extreme levels: disc +8.7 ticks/day, t 2.59, FWER p 0.20; holdout +11.9 (p 0.012, unadjusted). Running as a paper forward test only.",
+  "EXP-032 (free VIX / VIX1D pre-test: move size and strategy regimes)": "NO EVIDENCE. Previous-day VIX adds nothing to trailing range for predicting move size (dR2 +0.004 [-0.066, +0.068]); VIX regime does not turn any candidate positive in both periods. Options/GEX data not recommended now."
+ },
+ "bot_rules": {
+  "MES": [
+   {
+    "levels": [
+     "YH",
+     "YL",
+     "ONH",
+     "ONL",
+     "LWH",
+     "LWL",
+     "PMH",
+     "PML"
+    ],
+    "events": [
+     "first_touch"
+    ],
+    "text": "EXP-021: NEGATÍV. Az első érintés utáni 15 perc nem tér el a környező placebo-áraktól (Δ +0,19 t [−1,44; +1,77])."
+   },
+   {
+    "levels": [
+     "YH",
+     "YL",
+     "ONH",
+     "ONL",
+     "LWH",
+     "LWL",
+     "PMH",
+     "PML"
+    ],
+    "events": [
+     "acceptance",
+     "rejection"
+    ],
+    "text": "EXP-022: INSUFFICIENT. Az elfogadás/elutasítás itt nem bizonyítottan más, mint placebo-áraknál (DiD −2,05 t [−5,67; +1,64])."
+   },
+   {
+    "levels": [
+     "YVAH",
+     "YVAL",
+     "YPOC"
+    ],
+    "events": [
+     "first_touch"
+    ],
+    "text": "EXP-008: GENERIKUS. A VA-szintek első érintésének hatása placebo-szinteken is ugyanígy megjelenik."
+   },
+   {
+    "levels": [
+     "*"
+    ],
+    "events": [
+     "confluence"
+    ],
+    "text": "EXP-023: INSUFFICIENT. A szintsűrűség (konfluencia) hatása nem igazolt; csak kontextus."
+   },
+   {
+    "levels": [
+     "*"
+    ],
+    "events": [
+     "next_level"
+    ],
+    "text": "EXP-024: NEGATÍV. A következő szint nem célpont gyakrabban, mint egy véletlen ár ugyanannyira (+0,5 pp [−3,0; +4,0])."
+   },
+   {
+    "levels": [
+     "*"
+    ],
+    "events": [
+     "context"
+    ],
+    "text": "EXP-025: INCONCLUSIVE. Az összes Topstep-konfluencia együtt sem jelzi előre megbízhatóan a fordulást vagy folytatást (AUC 0,525; ΔAUC +0,022 [−0,005; +0,048])."
+   }
+  ]
+ }
+}
